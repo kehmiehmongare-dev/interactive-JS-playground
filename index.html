@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive JavaScript Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-code-branch"></i>
+                <span>DOM<span class="accent">Fusion</span></span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-section="tasks">
+                    <i class="fas fa-tasks"></i>
+                    <span>Task Manager</span>
+                </a>
+                <a href="#" class="nav-item" data-section="analytics">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-sun"></i>
+                    <div class="toggle-track">
+                        <div class="toggle-thumb"></div>
+                    </div>
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="status-badge">
+                    <i class="fas fa-circle"></i>
+                    <span>System Active</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search tasks...">
+                </div>
+                <div class="user-info">
+                    <div class="notification-bell" id="notificationBell">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge" id="notificationBadge">0</span>
+                    </div>
+                    <div class="user-avatar">
+                        <span>NM</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="section active">
+                <div class="section-header">
+                    <h1>Dashboard</h1>
+                    <p>Real-time DOM interaction & event monitoring</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>DOM Nodes</h3>
+                            <div class="stat-value" id="domNodeCount">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Events Fired</h3>
+                            <div class="stat-value" id="totalEvents">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Active Tasks</h3>
+                            <div class="stat-value" id="activeTasks">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-clock"></i>
+                            <div class="stat-info">
+                                <h3>Session Time</h3>
+                                <div class="stat-value" id="sessionTime">0s</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Color Changer Card -->
+                <div class="demo-section">
+                    <div class="demo-card" id="interactiveCard">
+                        <div class="demo-header">
+                            <i class="fas fa-magic"></i>
+                            <h3>Interactive Element</h3>
+                            <span class="demo-badge">Click Me</span>
+                        </div>
+                        <div class="demo-body">
+                            <p>Click anywhere on this card to trigger an event. Use the color picker below to change my color!</p>
+                            <div class="color-controls">
+                                <input type="color" id="colorPicker" value="#4f46e5">
+                                <button id="applyColorBtn" class="btn-primary">Apply Color</button>
+                            </div>
+                            <div class="color-preview" id="liveColorPreview"></div>
+                        </div>
+                        <div class="demo-footer">
+                            <small>Last interaction: <span id="lastInteraction">None</span></small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="activity-section">
+                    <div class="section-title">
+                        <h3>Recent Events</h3>
+                        <button id="clearActivityBtn" class="btn-text">Clear All</button>
+                    </div>
+                    <div class="activity-list" id="activityList">
+                        <div class="activity-item">
+                            <i class="fas fa-play"></i>
+                            <div class="activity-detail">
+                                <strong>System initialized</strong>
+                                <span>Welcome to DOM Fusion</span>
+                            </div>
+                            <span class="activity-time">Just now</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task Manager Section -->
+            <div id="tasks" class="section">
+                <div class="section-header">
+                    <h1>Task Manager</h1>
+                    <p>Create, organize, and track your tasks</p>
+                </div>
+
+                <div class="task-controls">
+                    <div class="task-input-group">
+                        <input type="text" id="taskInput" placeholder="What needs to be done?" autocomplete="off">
+                        <button id="addTaskBtn" class="btn-primary">
+                            <i class="fas fa-plus"></i> Add Task
+                        </button>
+                    </div>
+                    <div class="task-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="active">Active</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                    </div>
+                </div>
+
+                <div class="tasks-stats">
+                    <div class="stat-chip">
+                        <i class="fas fa-list"></i>
+                        <span id="taskTotalCount">0</span> total
+                    </div>
+                    <div class="stat-chip">
+                        <i class="fas fa-check-circle"></i>
+                        <span id="taskCompletedCount">0</span> completed
+                    </div>
+                    <div class="stat-chip">
+                        <i class="fas fa-hourglass-half"></i>
+                        <span id="taskPendingCount">0</span> pending
+                    </div>
+                    <button id="clearCompletedBtn" class="btn-outline-small">
+                        <i class="fas fa-trash-alt"></i> Clear Completed
+                    </button>
+                </div>
+
+                <div class="tasks-container" id="tasksContainer"></div>
+                <div class="empty-tasks" id="emptyTasks">
+                    <i class="fas fa-clipboard-list"></i>
+                    <p>No tasks yet. Create your first task above!</p>
+                </div>
+            </div>
+
+            <!-- Analytics Section -->
+            <div id="analytics" class="section">
+                <div class="section-header">
+                    <h1>Analytics Dashboard</h1>
+                    <p>Performance metrics & event statistics</p>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h4>Event Distribution</h4>
+                        <canvas id="eventChart" width="400" height="300"></canvas>
+                    </div>
+                    <div class="analytics-card">
+                        <h4>Task Completion Rate</h4>
+                        <div class="progress-ring-container">
+                            <svg class="progress-ring" width="150" height="150">
+                                <circle class="progress-ring-bg" r="65" cy="75" cx="75" stroke="#e2e8f0" stroke-width="8" fill="none"/>
+                                <circle class="progress-ring-fill" r="65" cy="75" cx="75" stroke="#4f46e5" stroke-width="8" fill="none" stroke-linecap="round"/>
+                            </svg>
+                            <div class="progress-text">
+                                <span id="completionPercent">0</span>%
+                            </div>
+                        </div>
+                        <p>Tasks completed</p>
+                    </div>
+                    <div class="analytics-card">
+                        <h4>Top Actions</h4>
+                        <ul class="action-list" id="actionList">
+                            <li>Waiting for events...</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
